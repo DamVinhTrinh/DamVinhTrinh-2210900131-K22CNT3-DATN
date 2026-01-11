@@ -1,0 +1,144 @@
+﻿@model IEnumerable<QLCoSoVatChat.Models.TaiSan>
+@using QLCoSoVatChat.Models
+
+@{
+    ViewBag.Title = "Quản lý Tài sản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // --- PHÂN QUYỀN GIAO DIỆN ---
+    var user = Session["User"] as NguoiDung;
+    int quyen = -1;
+    if (user != null && user.Quyen.HasValue) { quyen = user.Quyen.Value; }
+
+    bool isAdmin = (quyen == 1); // Admin
+    bool canCreate = (quyen == 1 || quyen == 3); // Admin & Quản lý
+    bool canEdit = (quyen == 1 || quyen == 2 || quyen == 3); // Admin, Kỹ thuật, Quản lý
+    bool canDelete = (quyen == 1 || quyen == 3);
+}
+
+<h2 class="text-center text-dark text-uppercase" style="margin: 20px 0; font-weight:bold; letter-spacing: 1px;">
+    DANH SÁCH TÀI SẢN
+</h2>
+
+<div class="card shadow mb-4 border-dark">
+    <div class="card-header py-3 bg-dark text-white">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                @using (Html.BeginForm("Index", "TaiSan", FormMethod.Get))
+                {
+                    <div class="input-group">
+                        <input type="text" name="searchString" class="form-control border-0" placeholder="Nhập tên tài sản..." value="@Request.QueryString["searchString"]" style="background-color: #f1f3f5;">
+                        <div class="input-group-append">
+                            <button type="submit" class="btn btn-secondary"><i class="fas fa-search"></i> Tìm</button>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="col-md-6 text-right" style="text-align: right;">
+                <a href="@Url.Action("ExportToExcel")" class="btn btn-outline-light" style="margin-right: 5px;">
+                    <i class="fas fa-file-excel"></i> Xuất Excel
+                </a>
+
+                @if (canCreate)
+                {
+                    <a href="@Url.Action("Create")" class="btn btn-success font-weight-bold">
+                        <i class="fas fa-plus-circle"></i> Thêm mới
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover mb-0" style="color: #333;">
+                <thead class="thead-dark text-center">
+                    <tr>
+                        <th style="vertical-align: middle;">Tên Tài Sản</th>
+                        <th style="vertical-align: middle;">Hình ảnh</th>
+                        <th style="vertical-align: middle;">SL</th>
+                        <th style="vertical-align: middle; width: 250px;">Tình Trạng</th>
+                        <th style="vertical-align: middle;">Phòng</th>
+                        <th style="width: 280px; vertical-align: middle;">Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="font-weight-bold" style="vertical-align: middle; font-size: 15px;">@item.TenTaiSan</td>
+                            <td class="text-center" style="vertical-align: middle;">
+                                @if (!string.IsNullOrEmpty(item.HinhAnh))
+                                {<img src="@item.HinhAnh" width="70" style="border-radius:4px; border:1px solid #ccc;" />}
+                            </td>
+                            <td class="text-center" style="vertical-align: middle; font-weight:bold;">@item.SoLuong</td>
+
+                            <td class="text-center" style="vertical-align: middle;">
+                                @if (item.TinhTrang != null)
+                                {
+                                    if (item.TinhTrang.Contains("Hỏng") || item.TinhTrang.Contains("Thanh lý"))
+                                    {
+                                        <span class="badge p-2 shadow-sm" style="font-size: 13px; width:100%; display:block; background-color: #dc3545; color: white;">
+                                            <i class="fas fa-times-circle"></i> @item.TinhTrang
+                                        </span>
+                                    }
+                                    else if (item.TinhTrang.Contains("Sửa") || item.TinhTrang.Contains("Yêu cầu") || item.TinhTrang.Contains("Bảo trì"))
+                                    {
+                                        <span class="badge p-2 shadow-sm" style="font-size: 13px; width:100%; display:block; background-color: #ffc107; color: black; border: 1px solid #e0a800;">
+                                            <i class="fas fa-wrench"></i> @item.TinhTrang
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge p-2 shadow-sm" style="font-size: 13px; width:100%; display:block; background-color: #28a745; color: white;">
+                                            <i class="fas fa-check-circle"></i> @item.TinhTrang
+                                        </span>
+                                    }
+                                }
+                            </td>
+
+                            <td style="vertical-align: middle;">@(item.PhongBan != null ? item.PhongBan.TenPhong : "")</td>
+
+                            <td class="text-center" style="vertical-align: middle;">
+                                <div class="btn-group">
+                                    @if (canEdit)
+                                    {
+                                        <a href="@Url.Action("Edit", new { id = item.MaTaiSan })" class="btn btn-warning btn-sm" title="Sửa thông tin">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                    }
+
+                                    <a href="@Url.Action("Details", new { id = item.MaTaiSan })" class="btn btn-info btn-sm" title="Xem chi tiết">
+                                        <i class="fas fa-info-circle"></i>
+                                    </a>
+
+                                    <a href="@Url.Action("Create", "DieuChuyen", new { maTaiSan = item.MaTaiSan })" class="btn btn-primary btn-sm" title="Điều chuyển phòng/lớp">
+                                        <i class="fas fa-exchange-alt"></i>
+                                    </a>
+
+                                    <a href="@Url.Action("Index", "DieuChuyen", new { maTaiSan = item.MaTaiSan })" class="btn btn-secondary btn-sm" title="Xem lịch sử di chuyển">
+                                        <i class="fas fa-history"></i>
+                                    </a>
+
+                                    @if (item.TinhTrang == null || (!item.TinhTrang.Contains("Hỏng") && !item.TinhTrang.Contains("Thanh lý")))
+                                    {
+                                        <a href="@Url.Action("Create", "BaoTri", new { maTaiSan = item.MaTaiSan })" class="btn btn-sm" style="background-color: #fd7e14; color:white;" title="Báo hỏng / Bảo trì">
+                                            <i class="fas fa-tools"></i>
+                                        </a>
+                                    }
+
+                                    @if (canDelete)
+                                    {
+                                        <a href="@Url.Action("Delete", new { id = item.MaTaiSan })" class="btn btn-danger btn-sm" title="Xóa tài sản" onclick="return confirm('Bạn có chắc chắn muốn xóa tài sản này?');">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

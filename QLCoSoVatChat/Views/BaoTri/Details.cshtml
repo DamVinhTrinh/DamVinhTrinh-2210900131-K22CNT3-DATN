@@ -1,0 +1,82 @@
+﻿@model QLCoSoVatChat.Models.BaoTri
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Details</title>
+</head>
+<body>
+    <div>
+        <h4>BaoTri</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.MaTaiSan)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.MaTaiSan)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.NgayBaoCao)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.NgayBaoCao)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.NgayHoanThanh)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.NgayHoanThanh)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.ChiPhi)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.ChiPhi)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.MoTaSuCo)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.MoTaSuCo)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.TrangThai)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.TrangThai)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.NguoiThucHien)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.NguoiThucHien)
+            </dd>
+    
+        </dl>
+    </div>
+    <p>
+        @Html.ActionLink("Edit", "Edit", new { id = Model.MaBaoTri }) |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+</body>
+</html>

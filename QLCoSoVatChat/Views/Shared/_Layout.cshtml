@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Quản lý CSVC</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <div class="container">
+            @Html.ActionLink("QUẢN LÝ CSVC", "Index", "Home", new { area = "" }, new { @class = "navbar-brand", @style = "font-weight:bold; color:#ffc107;" })
+
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="nav-item">
+                        @Html.ActionLink("Trang chủ", "Index", "Home", new { area = "" }, new { @class = "nav-link" })
+                    </li>
+
+                    <li class="nav-item">
+                        @Html.ActionLink("Tài sản", "Index", "TaiSan", new { area = "" }, new { @class = "nav-link" })
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("Index", "BaoTri")">
+                            <i class="fas fa-tools"></i> Bảo trì
+                        </a>
+                    </li>
+
+                    @if (Session["User"] != null && ((QLCoSoVatChat.Models.NguoiDung)Session["User"]).Quyen == 1)
+                    {
+                        // --- Nhóm quản lý Danh mục ---
+                        <li class="nav-item">@Html.ActionLink("Loại TS", "Index", "LoaiTaiSan", null, new { @class = "nav-link" })</li>
+                        <li class="nav-item">@Html.ActionLink("Phòng ban", "Index", "PhongBan", null, new { @class = "nav-link" })</li>
+
+                        <li class="nav-item">@Html.ActionLink("Nhà CC", "Index", "NhaCungCap", null, new { @class = "nav-link" })</li>
+
+                        // --- Nhóm Thống kê & Người dùng ---
+                        <li class="nav-item">@Html.ActionLink("Thống kê", "ThongKe", "TaiSan", null, new { @class = "nav-link" })</li>
+
+                        // Đoạn code đếm số lượng máy hỏng (Giữ nguyên logic của bạn)
+                        int soLuongSuCo = 0;
+                        try
+                        {
+                            using (var db = new QLCoSoVatChat.Models.QLCoSoVatChatEntities())
+                            {
+                                // Đếm các tài sản có tình trạng xấu
+                                soLuongSuCo = System.Linq.Enumerable.Count(db.TaiSan, x => x.TinhTrang != null && (x.TinhTrang.Contains("Yêu cầu") || x.TinhTrang.Contains("Hỏng")));
+                            }
+                        }
+                        catch { }
+
+                        // Icon Chuông báo sự cố
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Index", "BaoTri")" style="color: #ff6b6b; font-weight:bold;">
+                                <i class="fas fa-bell"></i>
+                                @if (soLuongSuCo > 0)
+                                {
+                                    <span class="badge badge-light text-danger ml-1" style="background: white; border-radius: 50%;">@soLuongSuCo</span>
+                                }
+                            </a>
+                        </li>
+
+                        // Quản lý người dùng
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("Index", "NguoiDung")" style="color: #00ffff;">
+                                <i class="fas fa-users"></i>
+                            </a>
+                        </li>
+                    }
+                </ul>
+
+                <ul class="navbar-nav ml-auto">
+                    @if (Session["User"] != null)
+                    {
+                        var user = (QLCoSoVatChat.Models.NguoiDung)Session["User"];
+                        <li class="nav-item">
+                            <span class="nav-link text-warning" style="font-weight:bold;">
+                                <i class="fas fa-user"></i> Xin chào: @user.HoTen
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("Logout", "Account")" class="btn btn-danger btn-sm mt-1 ml-2">
+                                <i class="fas fa-sign-out-alt"></i> Thoát
+                            </a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a href="@Url.Action("Login", "Account")" class="nav-link">
+                                <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Hệ thống Quản lý Cơ sở vật chất - Đại học Nguyễn Trãi</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

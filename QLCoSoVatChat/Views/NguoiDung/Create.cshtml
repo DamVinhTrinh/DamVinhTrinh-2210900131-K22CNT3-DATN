@@ -1,0 +1,74 @@
+﻿@model QLCoSoVatChat.Models.NguoiDung
+
+@{
+    ViewBag.Title = "Tạo tài khoản mới";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center text-success text-uppercase" style="margin: 20px 0; font-weight:bold;">CẤP TÀI KHOẢN MỚI</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Thông tin tài khoản</h5>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-horizontal">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger">@ViewBag.Error</div>
+                        }
+
+                        <div class="form-group mb-3">
+                            <label class="font-weight-bold">Tên đăng nhập (Viết liền, không dấu)</label>
+                            @Html.EditorFor(model => model.TaiKhoan, new { htmlAttributes = new { @class = "form-control", placeholder = "Ví dụ: nv_ketoan", required = "required" } })
+                            @Html.ValidationMessageFor(model => model.TaiKhoan, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="font-weight-bold">Mật khẩu</label>
+                            @Html.EditorFor(model => model.MatKhau, new { htmlAttributes = new { @class = "form-control", type = "password", required = "required" } })
+                            @Html.ValidationMessageFor(model => model.MatKhau, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="font-weight-bold">Họ và tên nhân viên</label>
+                            @Html.EditorFor(model => model.HoTen, new { htmlAttributes = new { @class = "form-control", placeholder = "Ví dụ: Nguyễn Văn A", required = "required" } })
+                            @Html.ValidationMessageFor(model => model.HoTen, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="font-weight-bold">Phân quyền vai trò</label>
+                            <select class="form-control" name="Quyen">
+                                <option value="0">Nhân viên (Chỉ xem + Báo hỏng)</option>
+                                <option value="2">Nhân viên Kỹ thuật (Được sửa/bảo trì)</option>
+                                <option value="3">Trưởng phòng / Quản lý đơn vị</option>
+                                <option value="1" style="color:red; font-weight:bold;">Admin (Quản trị hệ thống)</option>
+                            </select>
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle"></i>
+                                Admin: Toàn quyền | Trưởng phòng: Quản lý tài sản | Kỹ thuật: Sửa chữa | Nhân viên: Báo hỏng
+                            </small>
+                        </div>
+
+                        <hr />
+
+                        <div class="text-center mt-3">
+                            <button type="submit" class="btn btn-success btn-lg px-5">
+                                <i class="fas fa-save"></i> Tạo tài khoản
+                            </button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary btn-lg px-4">Hủy bỏ</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

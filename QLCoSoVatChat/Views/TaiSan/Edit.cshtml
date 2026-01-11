@@ -1,0 +1,108 @@
+﻿@model QLCoSoVatChat.Models.TaiSan
+
+@{
+    ViewBag.Title = "Cập nhật tài sản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center text-primary text-uppercase" style="margin: 20px 0; font-weight:bold;">CẬP NHẬT THÔNG TIN</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card shadow border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0 font-weight-bold"><i class="fas fa-edit"></i> Chỉnh sửa hồ sơ tài sản #@Model.MaTaiSan</h5>
+            </div>
+
+            <div class="card-body">
+                @using (Html.BeginForm("Edit", "TaiSan", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(model => model.MaTaiSan)
+                    @Html.HiddenFor(model => model.HinhAnh)
+
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <div class="form-group">
+                                <label class="font-weight-bold mb-2">Hình ảnh thiết bị</label>
+                                <div class="mb-3 p-2 border rounded bg-light d-flex align-items-center justify-content-center" style="height: 220px;">
+                                    @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                                    {
+                                        <img src="@Model.HinhAnh" class="img-fluid rounded" style="max-height: 200px; max-width: 100%;" id="previewImg" />
+                                    }
+                                    else
+                                    {
+                                        <img src="https://via.placeholder.com/200x150?text=No+Image" class="img-fluid rounded" id="previewImg" style="opacity: 0.5" />
+                                    }
+                                </div>
+
+                                <label class="btn btn-outline-primary btn-block shadow-sm">
+                                    <i class="fas fa-upload"></i> Thay đổi hình ảnh
+                                    <input type="file" name="fileUpload" style="display: none;" onchange="document.getElementById('previewImg').src = window.URL.createObjectURL(this.files[0])" />
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold text-dark">Tên tài sản</label>
+                                @Html.EditorFor(model => model.TenTaiSan, new { htmlAttributes = new { @class = "form-control form-control-lg", placeholder = "Nhập tên thiết bị..." } })
+                                @Html.ValidationMessageFor(model => model.TenTaiSan, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group mb-3">
+                                    <label class="font-weight-bold">Loại tài sản</label>
+                                    @Html.DropDownList("MaLoai", null, htmlAttributes: new { @class = "form-control" })
+                                </div>
+                                <div class="col-md-6 form-group mb-3">
+                                    <label class="font-weight-bold">Số lượng</label>
+                                    @Html.EditorFor(model => model.SoLuong, new { htmlAttributes = new { @class = "form-control", type = "number", min = "0" } })
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 form-group mb-3">
+                                    <label class="font-weight-bold">Phòng ban quản lý</label>
+                                    @Html.DropDownList("MaPhong", null, htmlAttributes: new { @class = "form-control" })
+                                </div>
+                                <div class="col-md-6 form-group mb-3">
+                                    <label class="font-weight-bold">Ngày nhập kho</label>
+                                    @Html.TextBoxFor(model => model.NgayNhap, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                                    @Html.ValidationMessageFor(model => model.NgayNhap, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">Tình trạng hiện tại</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-thermometer-half"></i></span>
+                                    </div>
+                                    @Html.EditorFor(model => model.TinhTrang, new { htmlAttributes = new { @class = "form-control", placeholder = "Ví dụ: Tốt, Hỏng, Đang sửa..." } })
+                                </div>
+                                <small class="text-muted">Gợi ý: <i>Tốt, Mới nhập, Hỏng, Đang sửa chữa, Thanh lý.</i></small>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">Ghi chú thêm</label>
+                                @Html.TextAreaFor(model => model.GhiChu, new { @class = "form-control", rows = "3", placeholder = "Ghi chú về cấu hình, tình trạng chi tiết..." })
+                            </div>
+
+                            <hr />
+
+                            <div class="d-flex justify-content-end">
+                                <a href="@Url.Action("Index")" class="btn btn-secondary mr-2 px-4">
+                                    <i class="fas fa-arrow-left"></i> Quay lại
+                                </a>
+                                <button type="submit" class="btn btn-primary px-4 shadow">
+                                    <i class="fas fa-save"></i> Lưu cập nhật
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

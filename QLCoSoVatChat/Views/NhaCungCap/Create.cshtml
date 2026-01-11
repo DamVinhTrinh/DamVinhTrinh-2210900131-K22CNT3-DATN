@@ -1,0 +1,58 @@
+﻿@model QLCoSoVatChat.Models.NhaCungCap
+
+@{
+    ViewBag.Title = "Thêm Nhà Cung Cấp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow border-0 mt-4">
+            <div class="card-header bg-success text-white text-uppercase font-weight-bold text-center">
+                <i class="fas fa-plus-circle"></i> Thêm Mới Nhà Cung Cấp
+            </div>
+
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-horizontal">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group mb-3">
+                            <label class="control-label font-weight-bold">Tên Nhà Cung Cấp:</label>
+                            @Html.EditorFor(model => model.TenNCC, new { htmlAttributes = new { @class = "form-control", @placeholder = "VD: Công ty Máy tính Hà Nội..." } })
+                            @Html.ValidationMessageFor(model => model.TenNCC, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="control-label font-weight-bold">Địa chỉ / Trụ sở:</label>
+                            @Html.EditorFor(model => model.DiaChi, new { htmlAttributes = new { @class = "form-control", @placeholder = "VD: 123 Cầu Giấy, Hà Nội..." } })
+                            @Html.ValidationMessageFor(model => model.DiaChi, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="control-label font-weight-bold">Số điện thoại liên hệ:</label>
+                            @Html.EditorFor(model => model.SoDienThoai, new { htmlAttributes = new { @class = "form-control", @type = "tel", @placeholder = "VD: 0987654321..." } })
+                            @Html.ValidationMessageFor(model => model.SoDienThoai, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mt-4 text-center">
+                            <a href="@Url.Action("Index")" class="btn btn-secondary mr-2">
+                                <i class="fas fa-arrow-left"></i> Quay lại
+                            </a>
+                            <button type="submit" class="btn btn-success font-weight-bold px-4">
+                                <i class="fas fa-save"></i> Lưu thông tin
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,95 @@
+﻿@model QLCoSoVatChat.Models.TaiSan
+
+@{
+    ViewBag.Title = "Chi tiết thiết bị";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0" style="font-weight:bold;"><i class="fas fa-info-circle"></i> HỒ SƠ TÀI SẢN #@Model.MaTaiSan</h4>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-5 text-center mb-4">
+                            <div style="border: 1px solid #ddd; padding: 10px; border-radius: 10px; background: #f9f9f9;">
+                                @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                                {
+                                    <img src="@Model.HinhAnh" class="img-fluid rounded shadow-sm" style="max-height: 300px; width: auto;" alt="Hình ảnh tài sản" />
+                                }
+                                else
+                                {
+                                    <div class="text-muted py-5">
+                                        <i class="fas fa-image fa-5x mb-3"></i>
+                                        <p>Chưa có hình ảnh minh họa</p>
+                                    </div>
+                                }
+                            </div>
+                            <div class="mt-3">
+                                <span class="badge badge-secondary p-2" style="font-size: 14px;">Ngày nhập: @(Model.NgayNhap.HasValue ? Model.NgayNhap.Value.ToString("dd/MM/yyyy") : "N/A")</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-7">
+                            <h3 class="text-primary font-weight-bold">@Model.TenTaiSan</h3>
+                            <hr />
+
+                            <dl class="row" style="font-size: 16px;">
+                                <dt class="col-sm-4 text-muted"><i class="fas fa-tag"></i> Loại tài sản:</dt>
+                                <dd class="col-sm-8 font-weight-bold">@(Model.LoaiTaiSan != null ? Model.LoaiTaiSan.TenLoai : "---")</dd>
+
+                                <dt class="col-sm-4 text-muted"><i class="fas fa-layer-group"></i> Số lượng:</dt>
+                                <dd class="col-sm-8 font-weight-bold text-danger">@Model.SoLuong</dd>
+
+                                <dt class="col-sm-4 text-muted"><i class="fas fa-building"></i> Vị trí:</dt>
+                                <dd class="col-sm-8">@(Model.PhongBan != null ? Model.PhongBan.TenPhong : "Kho chung")</dd>
+
+                                <dt class="col-sm-4 text-muted"><i class="fas fa-map-marker-alt"></i> Tòa nhà:</dt>
+                                <dd class="col-sm-8">@(Model.PhongBan != null ? Model.PhongBan.ViTri : "---")</dd>
+
+                                <dt class="col-sm-4 text-muted"><i class="fas fa-thermometer-half"></i> Tình trạng:</dt>
+                                <dd class="col-sm-8">
+                                    @if (Model.TinhTrang != null)
+                                    {
+                                        if (Model.TinhTrang.Contains("Hỏng") || Model.TinhTrang.Contains("Yêu cầu"))
+                                        {
+                                            <span class="text-danger font-weight-bold"><i class="fas fa-exclamation-triangle"></i> @Model.TinhTrang</span>
+                                        }
+                                        else if (Model.TinhTrang.Contains("Sửa"))
+                                        {
+                                            <span class="text-warning font-weight-bold"><i class="fas fa-tools"></i> @Model.TinhTrang</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-success font-weight-bold"><i class="fas fa-check-circle"></i> @Model.TinhTrang</span>
+                                        }
+                                    }
+                                </dd>
+
+                                <dt class="col-sm-4 text-muted"><i class="fas fa-sticky-note"></i> Ghi chú:</dt>
+                                <dd class="col-sm-8">@Model.GhiChu</dd>
+                            </dl>
+
+                            <hr />
+                            <div class="text-right mt-4">
+                                <a href="@Url.Action("Index")" class="btn btn-secondary btn-lg">
+                                    <i class="fas fa-arrow-left"></i> Quay lại
+                                </a>
+                                @if (Model.TinhTrang == null || !Model.TinhTrang.Contains("Yêu cầu"))
+                                {
+                                    <a href="@Url.Action("BaoHong", new { id = Model.MaTaiSan })" class="btn btn-warning btn-lg text-white">
+                                        <i class="fas fa-exclamation-triangle"></i> Báo hỏng
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,100 @@
+﻿@model QLCoSoVatChat.Models.BaoTri
+
+@{
+    ViewBag.Title = "Lập phiếu bảo trì";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0 mt-4">
+            <div class="card-header bg-warning text-dark text-uppercase font-weight-bold text-center">
+                <i class="fas fa-tools"></i> Lập Phiếu Báo Hỏng / Bảo Trì
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-horizontal">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group row mb-3">
+                            <label class="control-label col-md-3 font-weight-bold" style="padding-top: 7px;">Tài sản gặp sự cố:</label>
+                            <div class="col-md-9">
+                                @if (ViewBag.MaTaiSan != null)
+                                {
+                                    @Html.DropDownList("MaTaiSan", (IEnumerable<SelectListItem>)ViewBag.MaTaiSan, "--- Chọn tài sản ---", new { @class = "form-control" })
+                                }
+                                else
+                                {
+                                    <span class="text-danger">Lỗi: Không tải được danh sách tài sản.</span>
+                                }
+                                @Html.ValidationMessageFor(model => model.MaTaiSan, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group row mb-3">
+                            <div class="col-md-6">
+                                <label class="control-label font-weight-bold">Ngày báo cáo:</label>
+                                @Html.EditorFor(model => model.NgayBaoCao, new { htmlAttributes = new { @class = "form-control", @type = "date", @Value = DateTime.Now.ToString("yyyy-MM-dd") } })
+                                @Html.ValidationMessageFor(model => model.NgayBaoCao, "", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="control-label font-weight-bold">Người thực hiện/Báo cáo:</label>
+                                @Html.EditorFor(model => model.NguoiThucHien, new { htmlAttributes = new { @class = "form-control", @placeholder = "Nhập tên của bạn..." } })
+                                @Html.ValidationMessageFor(model => model.NguoiThucHien, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group row mb-3">
+                            <label class="control-label col-md-12 font-weight-bold">Mô tả chi tiết sự cố:</label>
+                            <div class="col-md-12">
+                                @Html.TextAreaFor(model => model.MoTaSuCo, 4, 50, new { @class = "form-control", @placeholder = "Ví dụ: Máy không lên nguồn, màn hình bị sọc xanh..." })
+                                @Html.ValidationMessageFor(model => model.MoTaSuCo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group row mb-3 bg-light p-3 rounded border">
+                            <div class="col-md-6">
+                                <label class="control-label font-weight-bold">Chi phí dự kiến (VNĐ):</label>
+                                @Html.EditorFor(model => model.ChiPhi, new { htmlAttributes = new { @class = "form-control", @type = "number", @min = "0", @placeholder = "0" } })
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="control-label font-weight-bold">Trạng thái xử lý:</label>
+                                <select class="form-control" id="TrangThai" name="TrangThai">
+                                    <option value="0" selected>⚠️ Mới báo cáo (Chờ duyệt)</option>
+                                    <option value="1">🛠 Đang sửa chữa</option>
+                                    <option value="2">✅ Đã hoàn thành</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group row mb-3">
+                            <label class="control-label col-md-3 font-weight-bold" style="padding-top: 7px;">Ngày hoàn thành (Dự kiến):</label>
+                            <div class="col-md-9">
+                                @Html.EditorFor(model => model.NgayHoanThanh, new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                            </div>
+                        </div>
+
+                        <div class="form-group row mt-4">
+                            <div class="col-md-12 text-center">
+                                <a href="@Url.Action("Index", "TaiSan")" class="btn btn-secondary mr-2">
+                                    <i class="fas fa-arrow-left"></i> Quay lại
+                                </a>
+                                <button type="submit" class="btn btn-warning font-weight-bold text-dark px-4">
+                                    <i class="fas fa-save"></i> Gửi Yêu Cầu
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

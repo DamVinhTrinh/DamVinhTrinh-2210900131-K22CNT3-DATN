@@ -1,0 +1,60 @@
+﻿@model QLCoSoVatChat.Models.LichSuDieuChuyen
+
+@{
+    ViewBag.Title = "Điều chuyển tài sản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow mt-4">
+            <div class="card-header bg-info text-white text-center font-weight-bold text-uppercase">
+                <i class="fas fa-exchange-alt"></i> Lệnh Điều Chuyển Tài Sản
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(model => model.MaTaiSan)
+
+                    <div class="form-horizontal">
+                        <div class="alert alert-secondary text-center">
+                            Đang thực hiện chuyển: <br />
+                            <strong class="text-primary" style="font-size: 18px;">@ViewBag.TenTaiSan</strong>
+                            <br />
+                            Vị trí hiện tại: <strong>@ViewBag.PhongHienTai</strong>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="font-weight-bold">Chuyển đến phòng / Lớp:</label>
+                            @Html.DropDownList("DenPhong", null, "--- Chọn phòng mới ---", htmlAttributes: new { @class = "form-control form-control-lg border-info" })
+                            @Html.ValidationMessageFor(model => model.DenPhong, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="font-weight-bold">Ngày thực hiện:</label>
+                            @Html.EditorFor(model => model.NgayChuyen, new { htmlAttributes = new { @class = "form-control", @type = "date", @Value = DateTime.Now.ToString("yyyy-MM-dd") } })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="font-weight-bold">Người phụ trách:</label>
+                            @Html.EditorFor(model => model.NguoiChuyen, new { htmlAttributes = new { @class = "form-control", @placeholder = "Nhập tên người vận chuyển..." } })
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="font-weight-bold">Lý do / Ghi chú:</label>
+                            @Html.TextAreaFor(model => model.GhiChu, 3, 50, new { @class = "form-control", @placeholder = "VD: Chuyển máy chiếu sang lớp học mới..." })
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="@Url.Action("Index", "TaiSan")" class="btn btn-secondary">Hủy bỏ</a>
+                            <button type="submit" class="btn btn-info font-weight-bold text-white px-4">
+                                <i class="fas fa-save"></i> Xác Nhận Chuyển
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+﻿@model QLCoSoVatChat.Models.PhongBan
+
+@{
+    ViewBag.Title = "Thêm phòng ban mới";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center text-success text-uppercase" style="margin: 20px 0; font-weight:bold;">THÊM PHÒNG BAN MỚI</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-building"></i> Nhập thông tin phòng ban</h5>
+            </div>
+            <div class="card-body">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-horizontal">
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <div class="form-group row mb-3">
+                            <label class="control-label col-md-3 font-weight-bold" style="padding-top: 7px;">Tên phòng ban <span class="text-danger">*</span></label>
+                            <div class="col-md-9">
+                                @Html.EditorFor(model => model.TenPhong, new { htmlAttributes = new { @class = "form-control", placeholder = "Ví dụ: Phòng Hành chính, Phòng 305..." } })
+                                @Html.ValidationMessageFor(model => model.TenPhong, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group row mb-3">
+                            <label class="control-label col-md-3 font-weight-bold" style="padding-top: 7px;">Vị trí / Tòa nhà</label>
+                            <div class="col-md-9">
+                                @Html.EditorFor(model => model.ViTri, new { htmlAttributes = new { @class = "form-control", placeholder = "Ví dụ: Tòa nhà A, Tầng 3..." } })
+                                @Html.ValidationMessageFor(model => model.ViTri, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <div class="form-group row text-center">
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary btn-lg px-4">
+                                    <i class="fas fa-save"></i> Lưu dữ liệu
+                                </button>
+                                <a href="@Url.Action("Index")" class="btn btn-secondary btn-lg px-4">
+                                    <i class="fas fa-arrow-left"></i> Quay lại
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

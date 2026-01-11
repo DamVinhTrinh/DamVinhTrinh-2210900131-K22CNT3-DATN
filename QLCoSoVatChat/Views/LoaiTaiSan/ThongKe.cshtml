@@ -1,0 +1,79 @@
+﻿@{
+    ViewBag.Title = "Biểu đồ thống kê";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container" style="margin-top: 30px;">
+    <h2 class="text-center text-primary">BIỂU ĐỒ TÌNH TRẠNG THIẾT BỊ</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white font-weight-bold">
+                    <i class="fas fa-list-alt"></i> SỐ LIỆU CHI TIẾT
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Thiết bị Tốt / Mới
+                        <span class="badge badge-success badge-pill" style="font-size:1.2em">@ViewBag.SoLuongTot</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Thiết bị Hỏng / Cũ
+                        <span class="badge badge-danger badge-pill" style="font-size:1.2em">@ViewBag.SoLuongHong</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Đang sửa chữa / Bảo trì
+                        <span class="badge badge-warning badge-pill" style="font-size:1.2em">@ViewBag.SoLuongSua</span>
+                    </li>
+                </ul>
+            </div>
+            <br />
+            <a href="/TaiSan" class="btn btn-outline-primary"><i class="fas fa-arrow-left"></i> Quay lại danh sách</a>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <canvas id="myChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. Lấy vị trí vẽ biểu đồ
+    var ctx = document.getElementById('myChart').getContext('2d');
+
+    // 2. Nhận dữ liệu từ Controller (Server) gửi sang
+    var slTot = @ViewBag.SoLuongTot;
+    var slHong = @ViewBag.SoLuongHong;
+    var slSua = @ViewBag.SoLuongSua;
+
+    // 3. Cấu hình vẽ (Màu sắc, số liệu)
+    var myChart = new Chart(ctx, {
+        type: 'doughnut', // Kiểu biểu đồ: doughnut (bánh donut), pie (tròn), bar (cột)
+        data: {
+            labels: ['Hoạt động tốt', 'Hỏng/Cũ', 'Đang sửa'],
+            datasets: [{
+                data: [slTot, slHong, slSua], // Số liệu đưa vào
+                backgroundColor: [
+                    '#28a745', // Màu xanh lá
+                    '#dc3545', // Màu đỏ
+                    '#ffc107'  // Màu vàng
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'bottom' },
+                title: { display: true, text: 'Tỷ lệ chất lượng tài sản' }
+            }
+        }
+    });
+</script>

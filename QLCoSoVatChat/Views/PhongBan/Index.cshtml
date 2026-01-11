@@ -1,0 +1,88 @@
+﻿@model IEnumerable<QLCoSoVatChat.Models.PhongBan>
+@using QLCoSoVatChat.Models
+
+@{
+    ViewBag.Title = "Danh sách phòng ban";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // --- KIỂM TRA QUYỀN ADMIN ---
+    var user = Session["User"] as NguoiDung;
+    bool isAdmin = false;
+    if (user != null && user.Quyen == 1)
+    {
+        isAdmin = true;
+    }
+}
+
+<h2 class="text-center text-primary text-uppercase" style="margin: 20px 0; font-weight:bold;">DANH SÁCH PHÒNG BAN</h2>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="m-0 font-weight-bold text-primary" style="padding-top: 5px;">Quản lý đơn vị sử dụng</h6>
+            </div>
+            <div class="col-md-6 text-right" style="text-align: right;">
+                @if (isAdmin)
+                {
+                    <a href="@Url.Action("Create")" class="btn btn-success">
+                        <i class="fas fa-plus-circle"></i> Thêm phòng ban mới
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped" width="100%" cellspacing="0">
+                <thead class="bg-primary text-white text-center">
+                    <tr>
+                        <th>Tên Phòng Ban</th>
+                        <th>Vị trí / Tòa nhà</th>
+                        <th style="width: 200px;">Chức năng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count() == 0)
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted">Chưa có dữ liệu phòng ban nào.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td style="vertical-align: middle; font-weight: bold;">
+                                    @Html.DisplayFor(modelItem => item.TenPhong)
+                                </td>
+                                <td style="vertical-align: middle;">
+                                    @Html.DisplayFor(modelItem => item.ViTri)
+                                </td>
+                                <td class="text-center">
+                                    @if (isAdmin)
+                                    {
+                                        <div class="btn-group" role="group">
+                                            <a href="@Url.Action("Edit", new { id = item.MaPhong })" class="btn btn-warning btn-sm" title="Sửa">
+                                                <i class="fas fa-edit"></i> Sửa
+                                            </a>
+                                            <a href="@Url.Action("Delete", new { id = item.MaPhong })" class="btn btn-danger btn-sm" title="Xóa" style="margin-left: 5px;">
+                                                <i class="fas fa-trash"></i> Xóa
+                                            </a>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted"><i class="fas fa-lock"></i> Chỉ xem</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

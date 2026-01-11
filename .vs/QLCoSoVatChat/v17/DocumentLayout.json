@@ -1,0 +1,403 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|c:\\users\\trinh\\onedrive\\desktop\\datn\\qlcosovatchat\\qlcosovatchat\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\thongke\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\thongke\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\controllers\\thongkecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\controllers\\thongkecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\nhacungcap\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\nhacungcap\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\nhacungcap\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\nhacungcap\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\controllers\\nhacungcapcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\controllers\\nhacungcapcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\taisan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\taisan\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\dieuchuyen\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\dieuchuyen\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\dieuchuyen\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\dieuchuyen\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\controllers\\dieuchuyencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\controllers\\dieuchuyencontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\controllers\\baotricontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\controllers\\baotricontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\baotri\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\baotri\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\baotri\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\baotri\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\baotri\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\baotri\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\baotri\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\baotri\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\models\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\models\\model1.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\taisan\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\taisan\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\controllers\\taisancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\controllers\\taisancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\taisan\\baocaosuco.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\taisan\\baocaosuco.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\taisan\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\taisan\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\nguoidung\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\nguoidung\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\taisan\\baohong.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\taisan\\baohong.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\SQLQuery3.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SQLQuery3.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\qlcosovatchat\\views\\phongban\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}|QLCoSoVatChat\\QLCoSoVatChat.csproj|solutionrelative:qlcosovatchat\\views\\phongban\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\ThongKe\\Index.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\ThongKe\\Index.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\ThongKe\\Index.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\ThongKe\\Index.cshtml",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAiwHcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-10T14:54:52.144Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ThongKeController.cs",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Controllers\\ThongKeController.cs",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Controllers\\ThongKeController.cs",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Controllers\\ThongKeController.cs",
+              "RelativeToolTip": "QLCoSoVatChat\\Controllers\\ThongKeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T14:53:22.331Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\NhaCungCap\\Create.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\NhaCungCap\\Create.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\NhaCungCap\\Create.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\NhaCungCap\\Create.cshtml",
+              "ViewState": "AgIAABkAAAAAAAAAAAAiwCsAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-10T10:29:16.992Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "NhaCungCapController.cs",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Controllers\\NhaCungCapController.cs",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Controllers\\NhaCungCapController.cs",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Controllers\\NhaCungCapController.cs",
+              "RelativeToolTip": "QLCoSoVatChat\\Controllers\\NhaCungCapController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T10:24:38.752Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\DieuChuyen\\Index.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\DieuChuyen\\Index.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\DieuChuyen\\Index.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\DieuChuyen\\Index.cshtml",
+              "ViewState": "AgIAACwAAAAAAAAAAAAAwFIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-10T10:18:44.603Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAADAAAAAAAAAAAAAkwHcAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T09:32:26.526Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\NhaCungCap\\Index.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\NhaCungCap\\Index.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\NhaCungCap\\Index.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\NhaCungCap\\Index.cshtml",
+              "ViewState": "AgIAADEAAAAAAAAAAAAQwEUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-10T10:24:45.911Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\DieuChuyen\\Create.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\DieuChuyen\\Create.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\DieuChuyen\\Create.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\DieuChuyen\\Create.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAiwCgAAAB5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-10T10:03:03.274Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\BaoTri\\Index.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\BaoTri\\Index.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\BaoTri\\Index.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\BaoTri\\Index.cshtml",
+              "ViewState": "AgIAAEIAAAAAAAAAAADwv2QAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-10T09:40:40.232Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\BaoTri\\Delete.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\BaoTri\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\BaoTri\\Delete.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\BaoTri\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-10T09:27:47.423Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\BaoTri\\Create.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\BaoTri\\Create.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\BaoTri\\Create.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\BaoTri\\Create.cshtml",
+              "ViewState": "AgIAAE0AAAAAAAAAAADwv2MAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-10T08:54:35.671Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\TaiSan\\Index.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\TaiSan\\Index.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\TaiSan\\Index.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\TaiSan\\Index.cshtml",
+              "ViewState": "AgIAAG8AAAAAAAAAAAAiwI8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T09:16:44.329Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DieuChuyenController.cs",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Controllers\\DieuChuyenController.cs",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Controllers\\DieuChuyenController.cs",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Controllers\\DieuChuyenController.cs",
+              "RelativeToolTip": "QLCoSoVatChat\\Controllers\\DieuChuyenController.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAswFcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T10:02:18.995Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\BaoTri\\Edit.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\BaoTri\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\BaoTri\\Edit.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\BaoTri\\Edit.cshtml",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAkwF4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-10T09:43:45.837Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "BaoTriController.cs",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Controllers\\BaoTriController.cs",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Controllers\\BaoTriController.cs",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Controllers\\BaoTriController.cs",
+              "RelativeToolTip": "QLCoSoVatChat\\Controllers\\BaoTriController.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAAAwIUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T08:43:42.365Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Model1.edmx [Diagram1]",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Models\\Model1.edmx",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Models\\Model1.edmx",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Models\\Model1.edmx [Diagram1]",
+              "RelativeToolTip": "QLCoSoVatChat\\Models\\Model1.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2026-01-10T08:35:25.472Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "BaoCaoSuCo.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\TaiSan\\BaoCaoSuCo.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\TaiSan\\BaoCaoSuCo.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\TaiSan\\BaoCaoSuCo.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\TaiSan\\BaoCaoSuCo.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAuwDAAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T09:32:03.559Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\TaiSan\\Details.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\TaiSan\\Details.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\TaiSan\\Details.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\TaiSan\\Details.cshtml",
+              "ViewState": "AgIAADwAAAAAAAAAAAAQwF4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T09:25:42.831Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\TaiSan\\Edit.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\TaiSan\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\TaiSan\\Edit.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\TaiSan\\Edit.cshtml",
+              "ViewState": "AgIAAE0AAAAAAAAAAADwv2sAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T09:38:03.639Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\NguoiDung\\Create.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\NguoiDung\\Create.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\NguoiDung\\Create.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\NguoiDung\\Create.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAQwEkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T09:18:00.005Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "TaiSanController.cs",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Controllers\\TaiSanController.cs",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Controllers\\TaiSanController.cs",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Controllers\\TaiSanController.cs",
+              "RelativeToolTip": "QLCoSoVatChat\\Controllers\\TaiSanController.cs",
+              "ViewState": "AgIAANMAAAAAAAAAAAAowOkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-28T09:16:16.629Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "BaoHong.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\TaiSan\\BaoHong.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\TaiSan\\BaoHong.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\TaiSan\\BaoHong.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\TaiSan\\BaoHong.cshtml",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAQwCkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T09:17:39.986Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "SQLQuery3.sql",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\SQLQuery3.sql",
+              "RelativeDocumentMoniker": "SQLQuery3.sql",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\SQLQuery3.sql",
+              "RelativeToolTip": "SQLQuery3.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-12-28T09:06:18.936Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\PhongBan\\Create.cshtml",
+              "RelativeDocumentMoniker": "QLCoSoVatChat\\Views\\PhongBan\\Create.cshtml",
+              "ToolTip": "C:\\Users\\trinh\\OneDrive\\Desktop\\DATN\\QLCoSoVatChat\\QLCoSoVatChat\\Views\\PhongBan\\Create.cshtml",
+              "RelativeToolTip": "QLCoSoVatChat\\Views\\PhongBan\\Create.cshtml",
+              "ViewState": "AgIAABYAAAAAAAAAAAAQwDgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-28T08:23:19.684Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

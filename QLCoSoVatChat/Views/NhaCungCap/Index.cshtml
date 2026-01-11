@@ -1,0 +1,70 @@
+﻿@model IEnumerable<QLCoSoVatChat.Models.NhaCungCap>
+
+@{
+    ViewBag.Title = "Quản lý Nhà cung cấp";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center my-4">
+            <h2 class="text-uppercase font-weight-bold text-primary">
+                <i class="fas fa-truck"></i> Danh sách Nhà Cung Cấp
+            </h2>
+            <a href="@Url.Action("Create")" class="btn btn-success font-weight-bold shadow">
+                <i class="fas fa-plus"></i> Thêm Nhà Cung Cấp
+            </a>
+        </div>
+
+        <div class="card shadow border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0">
+                        <thead class="bg-primary text-white">
+                            <tr>
+                                <th>Tên Nhà Cung Cấp</th>
+                                <th>Địa Chỉ / Trụ Sở</th>
+                                <th>Số Điện Thoại</th>
+                                <th class="text-center" style="width: 200px;">Chức Năng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="font-weight-bold align-middle text-dark">
+                                        @Html.DisplayFor(modelItem => item.TenNCC)
+                                    </td>
+
+                                    <td class="align-middle">
+                                        <i class="fas fa-map-marker-alt text-danger"></i> @Html.DisplayFor(modelItem => item.DiaChi)
+                                    </td>
+
+                                    <td class="align-middle">
+                                        <a href="#" class="text-decoration-none font-weight-bold">
+                                            <i class="fas fa-phone text-success"></i> @item.SoDienThoai
+                                        </a>
+                                    </td>
+
+                                    <td class="text-center align-middle">
+                                        <div class="btn-group">
+                                            <a href="@Url.Action("Edit", new { id = item.MaNCC })" class="btn btn-warning btn-sm" title="Sửa thông tin">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="@Url.Action("Details", new { id = item.MaNCC })" class="btn btn-info btn-sm" title="Xem chi tiết">
+                                                <i class="fas fa-info-circle"></i>
+                                            </a>
+                                            <a href="@Url.Action("Delete", new { id = item.MaNCC })" class="btn btn-danger btn-sm" title="Xóa" onclick="return confirm('Bạn có chắc chắn muốn xóa nhà cung cấp này không?');">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

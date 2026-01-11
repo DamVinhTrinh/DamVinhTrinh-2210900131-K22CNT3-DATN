@@ -1,0 +1,127 @@
+﻿@model QLCoSoVatChat.Models.TaiSan
+
+@{
+    ViewBag.Title = "Thêm thiết bị mới";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4 mt-3">
+    <h1 class="h3 mb-0 text-gray-800 text-uppercase font-weight-bold">
+        <i class="fas fa-plus-circle text-primary"></i> Thêm thiết bị / Tài sản mới
+    </h1>
+</div>
+
+@using (Html.BeginForm("Create", "TaiSan", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="row">
+        <div class="col-xl-8 col-lg-7">
+            <div class="card shadow mb-4 border-left-primary">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Thông tin chi tiết</h6>
+                </div>
+                <div class="card-body">
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <h6 class="text-muted mb-3">1. Thông tin cơ bản</h6>
+                    <div class="form-group row">
+                        <div class="col-md-12 mb-3">
+                            <label class="font-weight-bold">Tên tài sản <span class="text-danger">*</span></label>
+                            @Html.EditorFor(model => model.TenTaiSan, new { htmlAttributes = new { @class = "form-control", placeholder = "Nhập tên thiết bị..." } })
+                            @Html.ValidationMessageFor(model => model.TenTaiSan, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-md-6 mb-3">
+                            <label class="font-weight-bold">Loại tài sản</label>
+                            @Html.DropDownList("MaLoai", null, "--- Chọn loại ---", htmlAttributes: new { @class = "form-control custom-select" })
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="font-weight-bold">Phòng ban sử dụng</label>
+                            @Html.DropDownList("MaPhong", null, "--- Chọn phòng ---", htmlAttributes: new { @class = "form-control custom-select" })
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <h6 class="text-muted mb-3">2. Trạng thái & Số lượng</h6>
+                    <div class="form-group row">
+                        <div class="col-md-4 mb-3">
+                            <label class="font-weight-bold">Số lượng nhập</label>
+                            @Html.EditorFor(model => model.SoLuong, new { htmlAttributes = new { @class = "form-control", type = "number", min = "1", Value = "1" } })
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="font-weight-bold">Tình trạng ban đầu</label>
+                            <select class="form-control custom-select" name="TinhTrang">
+                                <option value="Mới nhập" selected>Mới nhập</option>
+                                <option value="Hoạt động tốt">Hoạt động tốt</option>
+                                <option value="Đang hỏng">Đang hỏng</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="font-weight-bold">Ngày nhập kho</label>
+                            <input type="date" name="NgayNhap" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="font-weight-bold">Ghi chú thêm (nếu có)</label>
+                        @Html.TextAreaFor(model => model.GhiChu, new { @class = "form-control", rows = "3", placeholder = "Nhập ghi chú, số seri, mô tả chi tiết..." })
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-lg-5">
+            <div class="card shadow mb-4 border-left-info">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-info">Hình ảnh minh họa</h6>
+                </div>
+                <div class="card-body text-center">
+                    <div class="mb-3 p-2" style="border: 2px dashed #d1d3e2; border-radius: 5px; background: #f8f9fc;">
+                        <img id="previewImg" src="https://via.placeholder.com/300x200?text=Xem+trước+ảnh"
+                             style="max-width: 100%; max-height: 250px; object-fit: contain; border-radius: 5px;"
+                             alt="Ảnh minh họa" />
+                    </div>
+                    <div class="custom-file">
+                        <input type="file" name="fileUpload" class="custom-file-input" id="customFile" accept="image/*" onchange="previewFile(this);">
+                        <label class="custom-file-label text-left" for="customFile">Chọn file ảnh...</label>
+                    </div>
+                    <small class="form-text text-muted mt-2">Chấp nhận đuôi .jpg, .png. Dung lượng < 5MB.</small>
+                </div>
+            </div>
+
+            <div class="card shadow mb-4">
+                <div class="card-body p-3">
+                    <button type="submit" class="btn btn-primary btn-lg btn-block font-weight-bold shadow-sm">
+                        <i class="fas fa-save fa-lg mr-2"></i> LƯU TÀI SẢN
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary btn-block mt-3">
+                        <i class="fas fa-times mr-2"></i> Hủy bỏ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Hàm xem trước ảnh khi chọn
+        function previewFile(input) {
+            var file = input.files[0];
+            if (file) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#previewImg').attr('src', e.target.result); // Hiển thị ảnh
+                }
+                reader.readAsDataURL(file);
+                // Hiện tên file vào ô chọn
+                $(input).next('.custom-file-label').html(file.name);
+            }
+        }
+    </script>
+}

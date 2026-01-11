@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QLCoSoVatChatModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="BaoTri">
+    <Key>
+      <PropertyRef Name="MaBaoTri" />
+    </Key>
+    <Property Name="MaBaoTri" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MaTaiSan" Type="int" />
+    <Property Name="NgayBaoCao" Type="datetime" />
+    <Property Name="NgayHoanThanh" Type="datetime" />
+    <Property Name="ChiPhi" Type="decimal" Precision="18" Scale="2" />
+    <Property Name="MoTaSuCo" Type="nvarchar(max)" />
+    <Property Name="TrangThai" Type="int" />
+    <Property Name="NguoiThucHien" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="LichSuDieuChuyen">
+    <Key>
+      <PropertyRef Name="MaLichSu" />
+    </Key>
+    <Property Name="MaLichSu" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MaTaiSan" Type="int" />
+    <Property Name="TuPhong" Type="int" />
+    <Property Name="DenPhong" Type="int" />
+    <Property Name="NgayChuyen" Type="datetime" />
+    <Property Name="NguoiChuyen" Type="nvarchar" MaxLength="100" />
+    <Property Name="GhiChu" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="LoaiTaiSan">
+    <Key>
+      <PropertyRef Name="MaLoai" />
+    </Key>
+    <Property Name="MaLoai" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TenLoai" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <EntityType Name="NguoiDung">
+    <Key>
+      <PropertyRef Name="TaiKhoan" />
+    </Key>
+    <Property Name="TaiKhoan" Type="varchar" MaxLength="50" Nullable="false" />
+    <Property Name="MatKhau" Type="varchar" MaxLength="100" Nullable="false" />
+    <Property Name="HoTen" Type="nvarchar" MaxLength="100" />
+    <Property Name="Quyen" Type="int" />
+  </EntityType>
+  <EntityType Name="NhaCungCap">
+    <Key>
+      <PropertyRef Name="MaNCC" />
+    </Key>
+    <Property Name="MaNCC" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TenNCC" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="NguoiLienHe" Type="nvarchar" MaxLength="100" />
+    <Property Name="SoDienThoai" Type="nvarchar" MaxLength="20" />
+    <Property Name="Email" Type="nvarchar" MaxLength="100" />
+    <Property Name="DiaChi" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="PhongBan">
+    <Key>
+      <PropertyRef Name="MaPhong" />
+    </Key>
+    <Property Name="MaPhong" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TenPhong" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="ViTri" Type="nvarchar" MaxLength="200" />
+  </EntityType>
+  <EntityType Name="TaiSan">
+    <Key>
+      <PropertyRef Name="MaTaiSan" />
+    </Key>
+    <Property Name="MaTaiSan" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TenTaiSan" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="MaLoai" Type="int" />
+    <Property Name="MaPhong" Type="int" />
+    <Property Name="SoLuong" Type="int" />
+    <Property Name="TinhTrang" Type="nvarchar" MaxLength="50" />
+    <Property Name="NgayNhap" Type="date" />
+    <Property Name="GhiChu" Type="nvarchar(max)" />
+    <Property Name="HinhAnh" Type="nvarchar" MaxLength="255" />
+    <Property Name="MaNCC" Type="int" />
+    <Property Name="HanBaoHanh" Type="datetime" />
+    <Property Name="MaQR" Type="varchar" MaxLength="100" />
+  </EntityType>
+  <Association Name="FK__TaiSan__MaLoai__3B75D760">
+    <End Role="LoaiTaiSan" Type="Self.LoaiTaiSan" Multiplicity="0..1" />
+    <End Role="TaiSan" Type="Self.TaiSan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoaiTaiSan">
+        <PropertyRef Name="MaLoai" />
+      </Principal>
+      <Dependent Role="TaiSan">
+        <PropertyRef Name="MaLoai" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__TaiSan__MaPhong__3C69FB99">
+    <End Role="PhongBan" Type="Self.PhongBan" Multiplicity="0..1" />
+    <End Role="TaiSan" Type="Self.TaiSan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PhongBan">
+        <PropertyRef Name="MaPhong" />
+      </Principal>
+      <Dependent Role="TaiSan">
+        <PropertyRef Name="MaPhong" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="QLCoSoVatChatModelStoreContainer">
+    <EntitySet Name="BaoTri" EntityType="Self.BaoTri" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LichSuDieuChuyen" EntityType="Self.LichSuDieuChuyen" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LoaiTaiSan" EntityType="Self.LoaiTaiSan" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="NguoiDung" EntityType="Self.NguoiDung" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="NhaCungCap" EntityType="Self.NhaCungCap" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PhongBan" EntityType="Self.PhongBan" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TaiSan" EntityType="Self.TaiSan" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__TaiSan__MaLoai__3B75D760" Association="Self.FK__TaiSan__MaLoai__3B75D760">
+      <End Role="LoaiTaiSan" EntitySet="LoaiTaiSan" />
+      <End Role="TaiSan" EntitySet="TaiSan" />
+    </AssociationSet>
+    <AssociationSet Name="FK__TaiSan__MaPhong__3C69FB99" Association="Self.FK__TaiSan__MaPhong__3C69FB99">
+      <End Role="PhongBan" EntitySet="PhongBan" />
+      <End Role="TaiSan" EntitySet="TaiSan" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

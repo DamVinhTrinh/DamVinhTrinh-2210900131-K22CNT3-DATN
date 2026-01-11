@@ -1,0 +1,74 @@
+﻿@model QLCoSoVatChat.Models.LichSuDieuChuyen
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Details</title>
+</head>
+<body>
+    <div>
+        <h4>LichSuDieuChuyen</h4>
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>
+                @Html.DisplayNameFor(model => model.MaTaiSan)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.MaTaiSan)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.TuPhong)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.TuPhong)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.DenPhong)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.DenPhong)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.NgayChuyen)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.NgayChuyen)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.NguoiChuyen)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.NguoiChuyen)
+            </dd>
+    
+            <dt>
+                @Html.DisplayNameFor(model => model.GhiChu)
+            </dt>
+    
+            <dd>
+                @Html.DisplayFor(model => model.GhiChu)
+            </dd>
+    
+        </dl>
+    </div>
+    <p>
+        @Html.ActionLink("Edit", "Edit", new { id = Model.MaLichSu }) |
+        @Html.ActionLink("Back to List", "Index")
+    </p>
+</body>
+</html>

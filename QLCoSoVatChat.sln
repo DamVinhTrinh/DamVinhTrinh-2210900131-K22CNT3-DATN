@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QLCoSoVatChat", "QLCoSoVatChat\QLCoSoVatChat.csproj", "{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{374340C3-C71C-4EC9-A7A3-C6BF7B6A3FD9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C5C14002-3351-4802-8EBE-5A40AA684203}
+	EndGlobalSection
+EndGlobal

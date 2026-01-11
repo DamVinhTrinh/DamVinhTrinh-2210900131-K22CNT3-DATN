@@ -1,0 +1,121 @@
+﻿@using QLCoSoVatChat.Models
+@{
+    ViewBag.Title = "Trang chủ Quản trị";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // --- KIỂM TRA QUYỀN ADMIN ---
+    var user = Session["User"] as NguoiDung;
+    bool isAdmin = false;
+    if (user != null && user.Quyen == 1)
+    {
+        isAdmin = true;
+    }
+}
+
+<div class="jumbotron text-center" style="background-color: #f8f9fa; padding: 2rem 1rem; margin-bottom: 2rem; border-radius: 0.3rem;">
+    <h1 class="display-4 text-primary" style="font-weight:bold;">HỆ THỐNG QUẢN LÝ CƠ SỞ VẬT CHẤT</h1>
+    <p class="lead">Chào mừng bạn đến với trang quản trị hệ thống. Dưới đây là tổng quan tình hình tài sản của đơn vị.</p>
+</div>
+
+<div class="row text-white text-center">
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Tổng số tài sản</div>
+                        <div class="h2 mb-0 font-weight-bold">@ViewBag.SoLuongTaiSan</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-laptop fa-2x text-gray-300" style="opacity: 0.5"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-danger shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Đang hỏng / Sửa</div>
+                        <div class="h2 mb-0 font-weight-bold">@ViewBag.SoLuongHong</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-tools fa-2x text-gray-300" style="opacity: 0.5"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Phòng ban</div>
+                        <div class="h2 mb-0 font-weight-bold">@ViewBag.SoLuongPhong</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-building fa-2x text-gray-300" style="opacity: 0.5"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card shadow h-100 py-2" style="background-color: #6f42c1;">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Nhân sự hệ thống</div>
+                        <div class="h2 mb-0 font-weight-bold">@ViewBag.SoLuongNguoiDung</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-gray-300" style="opacity: 0.5"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<h4 class="text-secondary"><i class="fas fa-bolt"></i> Chức năng nhanh</h4>
+<div class="row mt-3">
+
+    @if (isAdmin)
+    {
+        <div class="col-md-3">
+            <a href="@Url.Action("Create", "TaiSan")" class="btn btn-outline-primary btn-block btn-lg" style="width:100%">
+                <i class="fas fa-plus-circle"></i> Nhập thiết bị
+            </a>
+        </div>
+    }
+
+    <div class="col-md-3">
+        <a href="@Url.Action("ThongKe", "TaiSan")" class="btn btn-outline-info btn-block btn-lg" style="width:100%">
+            <i class="fas fa-chart-pie"></i> Xem báo cáo
+        </a>
+    </div>
+
+    @if (isAdmin)
+    {
+        <div class="col-md-3">
+            <a href="@Url.Action("Index", "NguoiDung")" class="btn btn-outline-warning btn-block btn-lg" style="width:100%; color: darkorange; border-color: darkorange;">
+                <i class="fas fa-user-cog"></i> Quản lý User
+            </a>
+        </div>
+    }
+
+    <div class="col-md-3">
+        <a href="@Url.Action("ExportToExcel", "TaiSan")" class="btn btn-outline-success btn-block btn-lg" style="width:100%">
+            <i class="fas fa-file-excel"></i> Xuất Excel
+        </a>
+    </div>
+</div>

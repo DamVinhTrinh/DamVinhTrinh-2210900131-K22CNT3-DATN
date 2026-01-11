@@ -1,0 +1,365 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="QLCoSoVatChatModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BaoTri">
+          <Key>
+            <PropertyRef Name="MaBaoTri" />
+          </Key>
+          <Property Name="MaBaoTri" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaTaiSan" Type="int" />
+          <Property Name="NgayBaoCao" Type="datetime" />
+          <Property Name="NgayHoanThanh" Type="datetime" />
+          <Property Name="ChiPhi" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="MoTaSuCo" Type="nvarchar(max)" />
+          <Property Name="TrangThai" Type="int" />
+          <Property Name="NguoiThucHien" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="LichSuDieuChuyen">
+          <Key>
+            <PropertyRef Name="MaLichSu" />
+          </Key>
+          <Property Name="MaLichSu" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaTaiSan" Type="int" />
+          <Property Name="TuPhong" Type="int" />
+          <Property Name="DenPhong" Type="int" />
+          <Property Name="NgayChuyen" Type="datetime" />
+          <Property Name="NguoiChuyen" Type="nvarchar" MaxLength="100" />
+          <Property Name="GhiChu" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="LoaiTaiSan">
+          <Key>
+            <PropertyRef Name="MaLoai" />
+          </Key>
+          <Property Name="MaLoai" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenLoai" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="NguoiDung">
+          <Key>
+            <PropertyRef Name="TaiKhoan" />
+          </Key>
+          <Property Name="TaiKhoan" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MatKhau" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="HoTen" Type="nvarchar" MaxLength="100" />
+          <Property Name="Quyen" Type="int" />
+        </EntityType>
+        <EntityType Name="NhaCungCap">
+          <Key>
+            <PropertyRef Name="MaNCC" />
+          </Key>
+          <Property Name="MaNCC" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenNCC" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="NguoiLienHe" Type="nvarchar" MaxLength="100" />
+          <Property Name="SoDienThoai" Type="nvarchar" MaxLength="20" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="DiaChi" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="PhongBan">
+          <Key>
+            <PropertyRef Name="MaPhong" />
+          </Key>
+          <Property Name="MaPhong" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenPhong" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ViTri" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="TaiSan">
+          <Key>
+            <PropertyRef Name="MaTaiSan" />
+          </Key>
+          <Property Name="MaTaiSan" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenTaiSan" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="MaLoai" Type="int" />
+          <Property Name="MaPhong" Type="int" />
+          <Property Name="SoLuong" Type="int" />
+          <Property Name="TinhTrang" Type="nvarchar" MaxLength="50" />
+          <Property Name="NgayNhap" Type="date" />
+          <Property Name="GhiChu" Type="nvarchar(max)" />
+          <Property Name="HinhAnh" Type="nvarchar" MaxLength="255" />
+          <Property Name="MaNCC" Type="int" />
+          <Property Name="HanBaoHanh" Type="datetime" />
+          <Property Name="MaQR" Type="varchar" MaxLength="100" />
+        </EntityType>
+        <Association Name="FK__TaiSan__MaLoai__3B75D760">
+          <End Role="LoaiTaiSan" Type="Self.LoaiTaiSan" Multiplicity="0..1" />
+          <End Role="TaiSan" Type="Self.TaiSan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiTaiSan">
+              <PropertyRef Name="MaLoai" />
+            </Principal>
+            <Dependent Role="TaiSan">
+              <PropertyRef Name="MaLoai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TaiSan__MaPhong__3C69FB99">
+          <End Role="PhongBan" Type="Self.PhongBan" Multiplicity="0..1" />
+          <End Role="TaiSan" Type="Self.TaiSan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PhongBan">
+              <PropertyRef Name="MaPhong" />
+            </Principal>
+            <Dependent Role="TaiSan">
+              <PropertyRef Name="MaPhong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="QLCoSoVatChatModelStoreContainer">
+          <EntitySet Name="BaoTri" EntityType="Self.BaoTri" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LichSuDieuChuyen" EntityType="Self.LichSuDieuChuyen" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoaiTaiSan" EntityType="Self.LoaiTaiSan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NguoiDung" EntityType="Self.NguoiDung" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NhaCungCap" EntityType="Self.NhaCungCap" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PhongBan" EntityType="Self.PhongBan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TaiSan" EntityType="Self.TaiSan" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__TaiSan__MaLoai__3B75D760" Association="Self.FK__TaiSan__MaLoai__3B75D760">
+            <End Role="LoaiTaiSan" EntitySet="LoaiTaiSan" />
+            <End Role="TaiSan" EntitySet="TaiSan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TaiSan__MaPhong__3C69FB99" Association="Self.FK__TaiSan__MaPhong__3C69FB99">
+            <End Role="PhongBan" EntitySet="PhongBan" />
+            <End Role="TaiSan" EntitySet="TaiSan" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="QLCoSoVatChatModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="LoaiTaiSan">
+          <Key>
+            <PropertyRef Name="MaLoai" />
+          </Key>
+          <Property Name="MaLoai" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenLoai" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TaiSan" Relationship="QLCoSoVatChatModel.FK__TaiSan__MaLoai__3B75D760" FromRole="LoaiTaiSan" ToRole="TaiSan" />
+        </EntityType>
+        <EntityType Name="NguoiDung">
+          <Key>
+            <PropertyRef Name="TaiKhoan" />
+          </Key>
+          <Property Name="TaiKhoan" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MatKhau" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Quyen" Type="Int32" />
+        </EntityType>
+        <EntityType Name="PhongBan">
+          <Key>
+            <PropertyRef Name="MaPhong" />
+          </Key>
+          <Property Name="MaPhong" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenPhong" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ViTri" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="TaiSan" Relationship="QLCoSoVatChatModel.FK__TaiSan__MaPhong__3C69FB99" FromRole="PhongBan" ToRole="TaiSan" />
+        </EntityType>
+        <EntityContainer Name="QLCoSoVatChatEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="LoaiTaiSan" EntityType="Self.LoaiTaiSan" />
+          <EntitySet Name="NguoiDung" EntityType="Self.NguoiDung" />
+          <EntitySet Name="PhongBan" EntityType="Self.PhongBan" />
+          <EntitySet Name="TaiSan" EntityType="QLCoSoVatChatModel.TaiSan" />
+          <AssociationSet Name="FK__TaiSan__MaLoai__3B75D760" Association="QLCoSoVatChatModel.FK__TaiSan__MaLoai__3B75D760">
+            <End Role="LoaiTaiSan" EntitySet="LoaiTaiSan" />
+            <End Role="TaiSan" EntitySet="TaiSan" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TaiSan__MaPhong__3C69FB99" Association="QLCoSoVatChatModel.FK__TaiSan__MaPhong__3C69FB99">
+            <End Role="PhongBan" EntitySet="PhongBan" />
+            <End Role="TaiSan" EntitySet="TaiSan" />
+          </AssociationSet>
+          <EntitySet Name="BaoTri" EntityType="QLCoSoVatChatModel.BaoTri" />
+          <EntitySet Name="LichSuDieuChuyen" EntityType="QLCoSoVatChatModel.LichSuDieuChuyen" />
+          <EntitySet Name="NhaCungCap" EntityType="QLCoSoVatChatModel.NhaCungCap" />
+          </EntityContainer>
+        <EntityType Name="TaiSan">
+          <Key>
+            <PropertyRef Name="MaTaiSan" />
+          </Key>
+          <Property Name="MaTaiSan" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenTaiSan" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="MaLoai" Type="Int32" />
+          <Property Name="MaPhong" Type="Int32" />
+          <Property Name="SoLuong" Type="Int32" />
+          <Property Name="TinhTrang" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NgayNhap" Type="DateTime" Precision="0" />
+          <Property Name="GhiChu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="LoaiTaiSan" Relationship="QLCoSoVatChatModel.FK__TaiSan__MaLoai__3B75D760" FromRole="TaiSan" ToRole="LoaiTaiSan" />
+          <NavigationProperty Name="PhongBan" Relationship="QLCoSoVatChatModel.FK__TaiSan__MaPhong__3C69FB99" FromRole="TaiSan" ToRole="PhongBan" />
+          <Property Name="MaNCC" Type="Int32" />
+          <Property Name="HanBaoHanh" Type="DateTime" Precision="3" />
+          <Property Name="MaQR" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <Association Name="FK__TaiSan__MaLoai__3B75D760">
+          <End Type="QLCoSoVatChatModel.LoaiTaiSan" Role="LoaiTaiSan" Multiplicity="0..1" />
+          <End Type="QLCoSoVatChatModel.TaiSan" Role="TaiSan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoaiTaiSan">
+              <PropertyRef Name="MaLoai" />
+            </Principal>
+            <Dependent Role="TaiSan">
+              <PropertyRef Name="MaLoai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TaiSan__MaPhong__3C69FB99">
+          <End Type="QLCoSoVatChatModel.PhongBan" Role="PhongBan" Multiplicity="0..1" />
+          <End Type="QLCoSoVatChatModel.TaiSan" Role="TaiSan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PhongBan">
+              <PropertyRef Name="MaPhong" />
+            </Principal>
+            <Dependent Role="TaiSan">
+              <PropertyRef Name="MaPhong" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="BaoTri">
+          <Key>
+            <PropertyRef Name="MaBaoTri" />
+          </Key>
+          <Property Name="MaBaoTri" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaTaiSan" Type="Int32" />
+          <Property Name="NgayBaoCao" Type="DateTime" Precision="3" />
+          <Property Name="NgayHoanThanh" Type="DateTime" Precision="3" />
+          <Property Name="ChiPhi" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="MoTaSuCo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThai" Type="Int32" />
+          <Property Name="NguoiThucHien" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="LichSuDieuChuyen">
+          <Key>
+            <PropertyRef Name="MaLichSu" />
+          </Key>
+          <Property Name="MaLichSu" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaTaiSan" Type="Int32" />
+          <Property Name="TuPhong" Type="Int32" />
+          <Property Name="DenPhong" Type="Int32" />
+          <Property Name="NgayChuyen" Type="DateTime" Precision="3" />
+          <Property Name="NguoiChuyen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="GhiChu" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="NhaCungCap">
+          <Key>
+            <PropertyRef Name="MaNCC" />
+          </Key>
+          <Property Name="MaNCC" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenNCC" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="NguoiLienHe" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SoDienThoai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DiaChi" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="QLCoSoVatChatModelStoreContainer" CdmEntityContainer="QLCoSoVatChatEntities">
+          <EntitySetMapping Name="LoaiTaiSan">
+            <EntityTypeMapping TypeName="QLCoSoVatChatModel.LoaiTaiSan">
+              <MappingFragment StoreEntitySet="LoaiTaiSan">
+                <ScalarProperty Name="MaLoai" ColumnName="MaLoai" />
+                <ScalarProperty Name="TenLoai" ColumnName="TenLoai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NguoiDung">
+            <EntityTypeMapping TypeName="QLCoSoVatChatModel.NguoiDung">
+              <MappingFragment StoreEntitySet="NguoiDung">
+                <ScalarProperty Name="TaiKhoan" ColumnName="TaiKhoan" />
+                <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+                <ScalarProperty Name="HoTen" ColumnName="HoTen" />
+                <ScalarProperty Name="Quyen" ColumnName="Quyen" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PhongBan">
+            <EntityTypeMapping TypeName="QLCoSoVatChatModel.PhongBan">
+              <MappingFragment StoreEntitySet="PhongBan">
+                <ScalarProperty Name="MaPhong" ColumnName="MaPhong" />
+                <ScalarProperty Name="TenPhong" ColumnName="TenPhong" />
+                <ScalarProperty Name="ViTri" ColumnName="ViTri" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TaiSan">
+            <EntityTypeMapping TypeName="QLCoSoVatChatModel.TaiSan">
+              <MappingFragment StoreEntitySet="TaiSan">
+                <ScalarProperty Name="MaQR" ColumnName="MaQR" />
+                <ScalarProperty Name="HanBaoHanh" ColumnName="HanBaoHanh" />
+                <ScalarProperty Name="MaNCC" ColumnName="MaNCC" />
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+                <ScalarProperty Name="NgayNhap" ColumnName="NgayNhap" />
+                <ScalarProperty Name="TinhTrang" ColumnName="TinhTrang" />
+                <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+                <ScalarProperty Name="MaPhong" ColumnName="MaPhong" />
+                <ScalarProperty Name="MaLoai" ColumnName="MaLoai" />
+                <ScalarProperty Name="TenTaiSan" ColumnName="TenTaiSan" />
+                <ScalarProperty Name="MaTaiSan" ColumnName="MaTaiSan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BaoTri">
+            <EntityTypeMapping TypeName="QLCoSoVatChatModel.BaoTri">
+              <MappingFragment StoreEntitySet="BaoTri">
+                <ScalarProperty Name="NguoiThucHien" ColumnName="NguoiThucHien" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+                <ScalarProperty Name="MoTaSuCo" ColumnName="MoTaSuCo" />
+                <ScalarProperty Name="ChiPhi" ColumnName="ChiPhi" />
+                <ScalarProperty Name="NgayHoanThanh" ColumnName="NgayHoanThanh" />
+                <ScalarProperty Name="NgayBaoCao" ColumnName="NgayBaoCao" />
+                <ScalarProperty Name="MaTaiSan" ColumnName="MaTaiSan" />
+                <ScalarProperty Name="MaBaoTri" ColumnName="MaBaoTri" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LichSuDieuChuyen">
+            <EntityTypeMapping TypeName="QLCoSoVatChatModel.LichSuDieuChuyen">
+              <MappingFragment StoreEntitySet="LichSuDieuChuyen">
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+                <ScalarProperty Name="NguoiChuyen" ColumnName="NguoiChuyen" />
+                <ScalarProperty Name="NgayChuyen" ColumnName="NgayChuyen" />
+                <ScalarProperty Name="DenPhong" ColumnName="DenPhong" />
+                <ScalarProperty Name="TuPhong" ColumnName="TuPhong" />
+                <ScalarProperty Name="MaTaiSan" ColumnName="MaTaiSan" />
+                <ScalarProperty Name="MaLichSu" ColumnName="MaLichSu" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NhaCungCap">
+            <EntityTypeMapping TypeName="QLCoSoVatChatModel.NhaCungCap">
+              <MappingFragment StoreEntitySet="NhaCungCap">
+                <ScalarProperty Name="DiaChi" ColumnName="DiaChi" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+                <ScalarProperty Name="NguoiLienHe" ColumnName="NguoiLienHe" />
+                <ScalarProperty Name="TenNCC" ColumnName="TenNCC" />
+                <ScalarProperty Name="MaNCC" ColumnName="MaNCC" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

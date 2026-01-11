@@ -1,0 +1,120 @@
+﻿@{
+    ViewBag.Title = "Thống kê tổng quan";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container-fluid">
+    <h2 class="text-uppercase font-weight-bold text-dark my-4 text-center">
+        <i class="fas fa-chart-line"></i> Thống Kê Tổng Quan
+    </h2>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow border-left-primary py-2 h-100 border-0" style="border-left: 5px solid #4e73df !important;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                Tổng số lượng tài sản
+                            </div>
+                            <div class="h3 mb-0 font-weight-bold text-gray-800">@ViewBag.TongTaiSan</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-cubes fa-2x text-gray-300" style="color: #dddfeb;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-left-warning py-2 h-100 border-0" style="border-left: 5px solid #f6c23e !important;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                Sự cố chờ xử lý
+                            </div>
+                            <div class="h3 mb-0 font-weight-bold text-gray-800">@ViewBag.SuCoChoXuLy</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-exclamation-triangle fa-2x text-gray-300" style="color: #dddfeb;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-left-success py-2 h-100 border-0" style="border-left: 5px solid #1cc88a !important;">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                Tổng chi phí bảo trì
+                            </div>
+                            <div class="h3 mb-0 font-weight-bold text-gray-800">
+                                @string.Format("{0:#,0} VNĐ", ViewBag.TongChiPhi)
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x text-gray-300" style="color: #dddfeb;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary">Biểu đồ tình trạng tài sản</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="myPieChart" style="max-height: 400px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Lấy dữ liệu từ ViewBag chuyển sang JavaScript
+    var labels = @Html.Raw(Json.Encode(ViewBag.ChartLabels));
+    var dataValues = @Html.Raw(Json.Encode(ViewBag.ChartValues));
+
+    var ctx = document.getElementById("myPieChart");
+    var myPieChart = new Chart(ctx, {
+        type: 'doughnut', // Loại biểu đồ: Hình bánh donut
+        data: {
+            labels: labels,
+            datasets: [{
+                data: dataValues,
+                backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'], // Màu sắc các miếng
+                hoverBackgroundColor: ['#2e59d9', '#17a673', '#2c9faf', '#dda20a', '#be2617'],
+                hoverBorderColor: "rgba(234, 236, 244, 1)",
+            }],
+        },
+        options: {
+            maintainAspectRatio: false,
+            tooltips: {
+                backgroundColor: "rgb(255,255,255)",
+                bodyFontColor: "#858796",
+                borderColor: '#dddfeb',
+                borderWidth: 1,
+                xPadding: 15,
+                yPadding: 15,
+                displayColors: false,
+                caretPadding: 10,
+            },
+            legend: {
+                display: true,
+                position: 'bottom'
+            },
+        },
+    });
+</script>

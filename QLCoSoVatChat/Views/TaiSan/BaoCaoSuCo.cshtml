@@ -1,0 +1,49 @@
+﻿@model IEnumerable<QLCoSoVatChat.Models.TaiSan>
+
+@{
+    ViewBag.Title = "Danh sách sự cố";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="text-center text-danger text-uppercase" style="margin: 20px 0; font-weight:bold;">
+    <i class="fas fa-tools"></i> DANH SÁCH THIẾT BỊ CẦN SỬA CHỮA
+</h2>
+
+<div class="card shadow">
+    <div class="card-body">
+        @if (Model.Count() == 0)
+        {
+            <div class="alert alert-success text-center">
+                <h5><i class="fas fa-check-circle"></i> Tuyệt vời! Hiện không có thiết bị nào bị hỏng.</h5>
+            </div>
+        }
+        else
+        {
+            <table class="table table-bordered table-hover">
+                <thead class="bg-danger text-white">
+                    <tr>
+                        <th>Tên thiết bị</th>
+                        <th>Vị trí</th>
+                        <th>Tình trạng hiện tại</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="font-weight-bold">@item.TenTaiSan</td>
+                            <td>@(item.PhongBan != null ? item.PhongBan.TenPhong : "---")</td>
+                            <td class="text-danger font-weight-bold">@item.TinhTrang</td>
+                            <td class="text-center">
+                                <a href="@Url.Action("Edit", new { id = item.MaTaiSan })" class="btn btn-success btn-sm">
+                                    <i class="fas fa-wrench"></i> Vào sửa ngay
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
